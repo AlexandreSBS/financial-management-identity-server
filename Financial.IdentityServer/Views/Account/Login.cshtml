@@ -1,0 +1,175 @@
+@{
+    ViewData["Title"] = "Login";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .login-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .login-header h1 {
+        font-size: 28px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .login-header p {
+        color: #999;
+        font-size: 14px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        color: #333;
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: all 0.3s;
+        box-sizing: border-box;
+    }
+    
+    .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-login:active {
+        transform: translateY(0);
+    }
+    
+    .error-messages {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    
+    .error-messages ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+    
+    .error-messages li {
+        margin: 5px 0;
+    }
+    
+    .test-credentials {
+        background: #f0f7ff;
+        border: 1px solid #b3d9ff;
+        color: #004085;
+        padding: 12px;
+        border-radius: 5px;
+        margin-top: 20px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    
+    .test-credentials strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    .test-credentials code {
+        background: white;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-header">
+        <h1>💰 Financial Management</h1>
+        <p>Sign in to your account</p>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="error-messages">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form method="post" asp-action="Login" asp-controller="Account">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required autofocus />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+        </div>
+
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+        <button type="submit" class="btn-login">Sign In</button>
+    </form>
+
+    <div class="test-credentials">
+        <strong>🧪 Test Account:</strong>
+        Email: <code>testuser@example.com</code><br />
+        Password: <code>Password123!</code>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "isRoot": true,
+    "configureFormattingOnType": true,
+    "configureFormattingOnPaste": true,
+    "indent": {
+        "tabs": false,
+        "size": 4
+    },
+    "tagFormat": {
+        "endWithNewline": false,
+        "wrapLineLength": 120,
+        "indentContent": false,
+        "preserveNewLines": false
+    },
+    "recommend": true
+}
